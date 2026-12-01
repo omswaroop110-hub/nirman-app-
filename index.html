@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIRMAN | Book. Build. Grow.</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#17243b}
+header{background:#12396d;color:white;padding:22px}
+header h1{margin:0;font-size:28px;letter-spacing:2px}
+header p{margin:5px 0 0;color:#d8e8ff}
+main{max-width:900px;margin:auto;padding:15px}
+.notice{background:#fff2cc;padding:12px;border-radius:10px;font-size:13px;margin-bottom:15px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+button{border:0;border-radius:10px;padding:12px 16px;font-weight:bold;cursor:pointer}
+nav button{background:#dce6f5;color:#24436c}
+nav button.active,.primary{background:#1769e0;color:white}
+.card{background:white;padding:18px;border-radius:16px;margin-bottom:15px;box-shadow:0 3px 14px #102c5010}
+h2{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.machine{border:1px solid #dce4ef;border-radius:12px;padding:12px;cursor:pointer}
+.machine.selected{border:2px solid #1769e0;background:#eef5ff}
+.machine .emoji{font-size:32px}
+.machine h3{font-size:15px;margin:6px 0}
+.price{font-weight:bold;color:#1769e0}
+label{display:block;font-weight:bold;margin:12px 0 5px}
+input,select{width:100%;padding:12px;border:1px solid #ccd7e6;border-radius:9px;font-size:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.total{font-size:25px;font-weight:bold;color:#1769e0;margin:15px 0}
+.status{display:inline-block;background:#e6f7ed;color:#18713b;padding:8px;border-radius:8px}
+.map{background:#e5f0e3;border-radius:12px;padding:30px;text-align:center;margin-top:12px}
+.hidden{display:none}
+.ai{position:fixed;right:18px;bottom:18px;width:62px;height:62px;border-radius:50%;background:#1769e0;color:white;font-size:27px;border:3px solid white;box-shadow:0 5px 20px #12396d55}
+#aiBox{position:fixed;right:15px;bottom:90px;width:min(340px,calc(100% - 30px));background:white;padding:18px;border-radius:16px;box-shadow:0 5px 30px #0003}
+.small{font-size:12px;color:#718097}
+footer{text-align:center;padding:20px;color:#718097}
+@media(max-width:500px){.row{grid-template-columns:1fr}header h1{font-size:24px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>NIRMAN</h1>
+<p>BOOK. BUILD. GROW.</p>
+<p>Construction Machinery Booking</p>
+</header>
+
+<main>
+<div class="notice">
+<strong>DEMO APP:</strong> Sample prices and simulated bookings.
+No real partner dispatch, payment or live GPS tracking.
+</div>
+
+<nav>
+<button class="active" onclick="showPage('customer',this)">Customer</button>
+<button onclick="showPage('partner',this)">Vehicle Partner</button>
+<button onclick="showPage('admin',this)">Admin</button>
+</nav>
+
+<!-- CUSTOMER PORTAL -->
+<section id="customer">
+
+<div class="card">
+<h2>Book a Machine</h2>
+<p>Choose the right machine for your worksite.</p>
+
+<div class="grid" id="machines"></div>
+
+<div class="row">
+<div>
+<label>Worksite Location</label>
+<input id="location" value="Whitefield, Bengaluru">
+</div>
+<div>
+<label>Duration (hours)</label>
+<input id="hours" type="number" min="1" value="4">
+</div>
+</div>
+
+<div class="card">
+<label>Payment Method</label>
+<select id="payment">
+<option>Online (Demo)</option>
+<option>Cash</option>
+</select>
+
+<div class="total" id="total">Estimated: ₹4,800</div>
+
+<button class="primary" onclick="bookMachine()">Request Booking</button>
+<p id="bookingMessage"></p>
+</div>
+
+<div class="card">
+<h2>My Booking</h2>
+<p class="status" id="bookingStatus">No booking yet</p>
+<div class="map">
+📍 Simulated Location Map
+<p class="small">Live tracking will require GPS and backend integration.</p>
+</div>
+</div>
+
+</section>
+
+<!-- PARTNER PORTAL -->
+<section id="partner" class="hidden">
+
+<div class="card">
+<h2>Vehicle Partner</h2>
+<p>Partner login demo</p>
+
+<label>Mobile Number</label>
+<input placeholder="Enter mobile number">
+
+<label>Demo OTP</label>
+<input placeholder="123456">
+
+<br><br>
+<button class="primary" onclick="partnerLogin()">Demo Login</button>
+<p id="partnerMessage"></p>
+</div>
+
+<div class="card">
+<h2>Partner Dashboard</h2>
+<p class="status">Demo Status: Online</p>
+<div class="total">₹2,400</div>
+<p>Sample earnings</p>
+<hr>
+<h3>Incoming Booking</h3>
+<p>JCB Backhoe · 4 hours</p>
+<button class="primary" onclick="acceptBooking()">Accept Demo Booking</button>
+</div>
+
+</section>
+
+<!-- ADMIN PORTAL -->
+<section id="admin" class="hidden">
+
+<div class="card">
+<h2>Admin Dashboard</h2>
+
+<div class="grid">
+<div class="machine">
+<h3>Total Bookings</h3>
+<div class="total">24</div>
+<p class="small">Sample data</p>
+</div>
+
+<div class="machine">
+<h3>Revenue</h3>
+<div class="total">₹48,000</div>
+<p class="small">Sample data</p>
+</div>
+
+<div class="machine">
+<h3>Commission</h3>
+<div class="total">10%</div>
+<p class="small">Demo setting</p>
+</div>
+</div>
+
+<label>Management Commission (%)</label>
+<input id="commission" type="number" value="10" min="0" max="100">
+
+<br><br>
+<button class="primary" onclick="saveCommission()">Save Demo Setting</button>
+<p id="adminMessage"></p>
+</div>
+
+</section>
+</main>
+
+<!-- AI ADVISOR -->
+<button class="ai" onclick="toggleAI()">🤖</button>
+
+<div id="aiBox" class="hidden">
+<h2>NIRMAN AI Advisor</h2>
+<p>Find the right machine for your work.</p>
+
+<label>Work Type</label>
+<select id="work">
+<option>Digging / Excavation</option>
+<option>Lifting Materials</option>
+<option>Road Construction</option>
+<option>Moving Soil</option>
+</select>
+
+<label>Language</label>
+<select id="language">
+<option>English</option>
+<option>Kannada</option>
+<option>Hindi</option>
+</select>
+
+<br><br>
+<button class="primary" onclick="recommendMachine()">Recommend Machine</button>
+<p id="advisorAnswer"></p>
+</div>
+
+<footer>NIRMAN · Bengaluru · Prototype Demo</footer>
+
+<script>
+const machineList=[
+["JCB Backhoe","🚜",1200],
+["Excavator","🏗️",1800],
+["Mobile Crane","🏗️",2500],
+["Tractor","🚜",700],
+["Tipper Truck","🚚",1000],
+["Road Roller","🚧",1400],
+["Bulldozer","🚜",2200],
+["Concrete Mixer","🛠️",600],
+["Water Tanker","🚛",900],
+["Wheel Loader","🚜",1600],
+["Forklift","🏗️",800],
+["Transit Mixer","🚚",1300],
+["Motor Grader","🚧",2000],
+["Soil Compactor","🚧",1100],
+["Road Paver","🛣️",2800],
+["Concrete Pump","🏗️",2400]
+];
+
+let selectedMachine=0;
+
+function showPage(page,button){
+document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(page).classList.remove("hidden");
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+}
+
+function renderMachines(){
+const area=document.getElementById("machines");
+machineList.forEach((m,i)=>{
+const item=document.createElement("div");
+item.className="machine"+(i===0?" selected":"");
+item.innerHTML=
+'<div class="emoji">'+m[1]+'</div>'+
+'<h3>'+m[0]+'</h3>'+
+'<div class="price">₹'+m[2]+'/hour</div>'+
+'<p class="small">Illustrative demo rate</p>';
+item.onclick=()=>{
+selectedMachine=i;
+document.querySelectorAll("#machines .machine").forEach(x=>x.classList.remove("selected"));
+item.classList.add("selected");
+updatePrice();
+};
+area.appendChild(item);
+});
+}
+
+function updatePrice(){
+let hours=Math.max(1,Number(document.getElementById("hours").value)||1);
+let price=machineList[selectedMachine][2]*hours;
+document.getElementById("total").textContent=
+"Estimated: ₹"+price.toLocaleString("en-IN");
+}
+
+document.getElementById("hours").addEventListener("input",updatePrice);
+
+function bookMachine(){
+let machine=machineList[selectedMachine][0];
+let hours=document.getElementById("hours").value;
+let location=document.getElementById("location").value;
+document.getElementById("bookingStatus").textContent="Demo Request Submitted";
+document.getElementById("bookingMessage").textContent=
+"Demo booking: "+machine+" · "+hours+" hours · "+location+
+". No partner has been dispatched.";
+}
+
+function partnerLogin(){
+document.getElementById("partnerMessage").textContent=
+"Demo login only. No OTP was sent or verified.";
+}
+
+function acceptBooking(){
+document.getElementById("partnerMessage").textContent=
+"Demo booking accepted (simulation).";
+document.getElementById("bookingStatus").textContent=
+"Partner accepted (simulation)";
+}
+
+function saveCommission(){
+let value=document.getElementById("commission").value;
+document.getElementById("adminMessage").textContent=
+"Demo commission set to "+value+"%. Not connected to real payments.";
+}
+
+function toggleAI(){
+document.getElementById("aiBox").classList.toggle("hidden");
+}
+
+function recommendMachine(){
+let work=document.getElementById("work").value;
+let lang=document.getElementById("language").value;
+let result="JCB Backhoe";
+
+if(work.includes("Lifting"))result="Mobile Crane";
+if(work.includes("Road"))result="Road Roller";
+if(work.includes("Moving"))result="Tipper Truck";
+
+let answer="Suggested machine: "+result+
+". This is an illustrative recommendation.";
+
+if(lang==="Kannada")
+answer="ಶಿಫಾರಸು ಮಾಡಿದ ಯಂತ್ರ: "+result+". ಇದು ಡೆಮೊ ಸಲಹೆ.";
+if(lang==="Hindi")
+answer="सुझाई गई मशीन: "+result+". यह एक डेमो सुझाव है।";
+
+document.getElementById("advisorAnswer").textContent=answer;
+}
+
+renderMachines();
+updatePrice();
+</script>
+
+</body>
+</html>
